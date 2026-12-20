@@ -1,0 +1,1442 @@
+{
+  "version": 1,
+  "provenance": "Invented synthetic OSM-shaped facts; no actual roads or live source",
+  "source_timestamp": "2026-10-14T12:00:00Z",
+  "retrieved_at": "2026-11-05T00:00:00Z",
+  "cases": [
+    {
+      "id": "ordinary",
+      "elements": [
+        {
+          "type": "node",
+          "id": 1,
+          "lat": 43.235,
+          "lon": 76.943,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 2,
+          "lat": 43.235,
+          "lon": 76.944,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 3,
+          "lat": 43.235,
+          "lon": 76.945,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 4,
+          "lat": 43.236,
+          "lon": 76.943,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 5,
+          "lat": 43.234,
+          "lon": 76.943,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 6,
+          "lat": 43.236,
+          "lon": 76.944,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 7,
+          "lat": 43.236,
+          "lon": 76.945,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 8,
+          "lat": 43.234,
+          "lon": 76.945,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 10,
+          "lat": 43.237,
+          "lon": 76.947,
+          "tags": {}
+        },
+        {
+          "type": "way",
+          "id": 10,
+          "nodes": [
+            1,
+            2,
+            3
+          ],
+          "tags": {
+            "highway": "residential",
+            "name": "Synthetic"
+          }
+        },
+        {
+          "type": "way",
+          "id": 20,
+          "nodes": [
+            4,
+            1,
+            5
+          ],
+          "tags": {
+            "highway": "residential",
+            "name": "Synthetic"
+          }
+        },
+        {
+          "type": "way",
+          "id": 30,
+          "nodes": [
+            2,
+            6
+          ],
+          "tags": {
+            "highway": "residential",
+            "name": "Synthetic"
+          }
+        },
+        {
+          "type": "way",
+          "id": 40,
+          "nodes": [
+            7,
+            3,
+            8
+          ],
+          "tags": {
+            "highway": "residential",
+            "name": "Synthetic"
+          }
+        }
+      ],
+      "expected": {
+        "forward_transition": true,
+        "reverse_transition": null,
+        "preview_forward_reachable": true,
+        "backward_transition": true
+      }
+    },
+    {
+      "id": "same_way_no_u_turn",
+      "elements": [
+        {
+          "type": "node",
+          "id": 1,
+          "lat": 43.235,
+          "lon": 76.943,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 2,
+          "lat": 43.235,
+          "lon": 76.944,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 3,
+          "lat": 43.235,
+          "lon": 76.945,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 4,
+          "lat": 43.236,
+          "lon": 76.943,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 5,
+          "lat": 43.234,
+          "lon": 76.943,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 6,
+          "lat": 43.236,
+          "lon": 76.944,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 7,
+          "lat": 43.236,
+          "lon": 76.945,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 8,
+          "lat": 43.234,
+          "lon": 76.945,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 10,
+          "lat": 43.237,
+          "lon": 76.947,
+          "tags": {}
+        },
+        {
+          "type": "way",
+          "id": 10,
+          "nodes": [
+            1,
+            2,
+            3
+          ],
+          "tags": {
+            "highway": "residential",
+            "name": "Synthetic"
+          }
+        },
+        {
+          "type": "way",
+          "id": 20,
+          "nodes": [
+            4,
+            1,
+            5
+          ],
+          "tags": {
+            "highway": "residential",
+            "name": "Synthetic"
+          }
+        },
+        {
+          "type": "way",
+          "id": 30,
+          "nodes": [
+            2,
+            6
+          ],
+          "tags": {
+            "highway": "residential",
+            "name": "Synthetic"
+          }
+        },
+        {
+          "type": "way",
+          "id": 40,
+          "nodes": [
+            7,
+            3,
+            8
+          ],
+          "tags": {
+            "highway": "residential",
+            "name": "Synthetic"
+          }
+        },
+        {
+          "type": "relation",
+          "id": 10,
+          "tags": {
+            "type": "restriction",
+            "restriction": "no_u_turn"
+          },
+          "members": [
+            {
+              "type": "way",
+              "ref": 10,
+              "role": "from"
+            },
+            {
+              "type": "way",
+              "ref": 10,
+              "role": "to"
+            },
+            {
+              "type": "node",
+              "ref": 2,
+              "role": "via"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "forward_transition": true,
+        "reverse_transition": false,
+        "preview_forward_reachable": true,
+        "backward_transition": true
+      }
+    },
+    {
+      "id": "motorcar_reverse",
+      "elements": [
+        {
+          "type": "node",
+          "id": 1,
+          "lat": 43.235,
+          "lon": 76.943,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 2,
+          "lat": 43.235,
+          "lon": 76.944,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 3,
+          "lat": 43.235,
+          "lon": 76.945,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 4,
+          "lat": 43.236,
+          "lon": 76.943,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 5,
+          "lat": 43.234,
+          "lon": 76.943,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 6,
+          "lat": 43.236,
+          "lon": 76.944,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 7,
+          "lat": 43.236,
+          "lon": 76.945,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 8,
+          "lat": 43.234,
+          "lon": 76.945,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 10,
+          "lat": 43.237,
+          "lon": 76.947,
+          "tags": {}
+        },
+        {
+          "type": "way",
+          "id": 10,
+          "nodes": [
+            1,
+            2,
+            3
+          ],
+          "tags": {
+            "highway": "residential",
+            "name": "Synthetic",
+            "oneway": "yes",
+            "oneway:motorcar": "-1"
+          }
+        },
+        {
+          "type": "way",
+          "id": 20,
+          "nodes": [
+            4,
+            1,
+            5
+          ],
+          "tags": {
+            "highway": "residential",
+            "name": "Synthetic"
+          }
+        },
+        {
+          "type": "way",
+          "id": 30,
+          "nodes": [
+            2,
+            6
+          ],
+          "tags": {
+            "highway": "residential",
+            "name": "Synthetic"
+          }
+        },
+        {
+          "type": "way",
+          "id": 40,
+          "nodes": [
+            7,
+            3,
+            8
+          ],
+          "tags": {
+            "highway": "residential",
+            "name": "Synthetic"
+          }
+        }
+      ],
+      "expected": {
+        "forward_transition": false,
+        "reverse_transition": null,
+        "preview_forward_reachable": false,
+        "backward_transition": true
+      }
+    },
+    {
+      "id": "node_access_denied",
+      "elements": [
+        {
+          "type": "node",
+          "id": 1,
+          "lat": 43.235,
+          "lon": 76.943,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 2,
+          "lat": 43.235,
+          "lon": 76.944,
+          "tags": {
+            "access": "no"
+          }
+        },
+        {
+          "type": "node",
+          "id": 3,
+          "lat": 43.235,
+          "lon": 76.945,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 4,
+          "lat": 43.236,
+          "lon": 76.943,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 5,
+          "lat": 43.234,
+          "lon": 76.943,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 6,
+          "lat": 43.236,
+          "lon": 76.944,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 7,
+          "lat": 43.236,
+          "lon": 76.945,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 8,
+          "lat": 43.234,
+          "lon": 76.945,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 10,
+          "lat": 43.237,
+          "lon": 76.947,
+          "tags": {}
+        },
+        {
+          "type": "way",
+          "id": 10,
+          "nodes": [
+            1,
+            2,
+            3
+          ],
+          "tags": {
+            "highway": "residential",
+            "name": "Synthetic"
+          }
+        },
+        {
+          "type": "way",
+          "id": 20,
+          "nodes": [
+            4,
+            1,
+            5
+          ],
+          "tags": {
+            "highway": "residential",
+            "name": "Synthetic"
+          }
+        },
+        {
+          "type": "way",
+          "id": 30,
+          "nodes": [
+            2,
+            6
+          ],
+          "tags": {
+            "highway": "residential",
+            "name": "Synthetic"
+          }
+        },
+        {
+          "type": "way",
+          "id": 40,
+          "nodes": [
+            7,
+            3,
+            8
+          ],
+          "tags": {
+            "highway": "residential",
+            "name": "Synthetic"
+          }
+        }
+      ],
+      "expected": {
+        "forward_transition": false,
+        "reverse_transition": null,
+        "preview_forward_reachable": false,
+        "backward_transition": false
+      }
+    },
+    {
+      "id": "fixed_bollard",
+      "elements": [
+        {
+          "type": "node",
+          "id": 1,
+          "lat": 43.235,
+          "lon": 76.943,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 2,
+          "lat": 43.235,
+          "lon": 76.944,
+          "tags": {
+            "barrier": "bollard",
+            "access": "yes"
+          }
+        },
+        {
+          "type": "node",
+          "id": 3,
+          "lat": 43.235,
+          "lon": 76.945,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 4,
+          "lat": 43.236,
+          "lon": 76.943,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 5,
+          "lat": 43.234,
+          "lon": 76.943,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 6,
+          "lat": 43.236,
+          "lon": 76.944,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 7,
+          "lat": 43.236,
+          "lon": 76.945,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 8,
+          "lat": 43.234,
+          "lon": 76.945,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 10,
+          "lat": 43.237,
+          "lon": 76.947,
+          "tags": {}
+        },
+        {
+          "type": "way",
+          "id": 10,
+          "nodes": [
+            1,
+            2,
+            3
+          ],
+          "tags": {
+            "highway": "residential",
+            "name": "Synthetic"
+          }
+        },
+        {
+          "type": "way",
+          "id": 20,
+          "nodes": [
+            4,
+            1,
+            5
+          ],
+          "tags": {
+            "highway": "residential",
+            "name": "Synthetic"
+          }
+        },
+        {
+          "type": "way",
+          "id": 30,
+          "nodes": [
+            2,
+            6
+          ],
+          "tags": {
+            "highway": "residential",
+            "name": "Synthetic"
+          }
+        },
+        {
+          "type": "way",
+          "id": 40,
+          "nodes": [
+            7,
+            3,
+            8
+          ],
+          "tags": {
+            "highway": "residential",
+            "name": "Synthetic"
+          }
+        }
+      ],
+      "expected": {
+        "forward_transition": false,
+        "reverse_transition": null,
+        "preview_forward_reachable": false,
+        "backward_transition": false
+      }
+    },
+    {
+      "id": "unsupported_restriction",
+      "elements": [
+        {
+          "type": "node",
+          "id": 1,
+          "lat": 43.235,
+          "lon": 76.943,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 2,
+          "lat": 43.235,
+          "lon": 76.944,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 3,
+          "lat": 43.235,
+          "lon": 76.945,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 4,
+          "lat": 43.236,
+          "lon": 76.943,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 5,
+          "lat": 43.234,
+          "lon": 76.943,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 6,
+          "lat": 43.236,
+          "lon": 76.944,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 7,
+          "lat": 43.236,
+          "lon": 76.945,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 8,
+          "lat": 43.234,
+          "lon": 76.945,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 10,
+          "lat": 43.237,
+          "lon": 76.947,
+          "tags": {}
+        },
+        {
+          "type": "way",
+          "id": 10,
+          "nodes": [
+            1,
+            2,
+            3
+          ],
+          "tags": {
+            "highway": "residential",
+            "name": "Synthetic"
+          }
+        },
+        {
+          "type": "way",
+          "id": 20,
+          "nodes": [
+            4,
+            1,
+            5
+          ],
+          "tags": {
+            "highway": "residential",
+            "name": "Synthetic"
+          }
+        },
+        {
+          "type": "way",
+          "id": 30,
+          "nodes": [
+            2,
+            6
+          ],
+          "tags": {
+            "highway": "residential",
+            "name": "Synthetic"
+          }
+        },
+        {
+          "type": "way",
+          "id": 40,
+          "nodes": [
+            7,
+            3,
+            8
+          ],
+          "tags": {
+            "highway": "residential",
+            "name": "Synthetic"
+          }
+        },
+        {
+          "type": "relation",
+          "id": 10,
+          "tags": {
+            "type": "restriction",
+            "restriction": "no_entry"
+          },
+          "members": [
+            {
+              "type": "way",
+              "ref": 10,
+              "role": "from"
+            },
+            {
+              "type": "way",
+              "ref": 10,
+              "role": "to"
+            },
+            {
+              "type": "node",
+              "ref": 2,
+              "role": "via"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "forward_transition": false,
+        "reverse_transition": null,
+        "preview_forward_reachable": false,
+        "backward_transition": false
+      }
+    }
+  ],
+  "identity_cases": [
+    {
+      "id": "overlapping_node_way_relation_namespaces",
+      "elements": [
+        {
+          "type": "node",
+          "id": 1,
+          "lat": 43.235,
+          "lon": 76.943,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 2,
+          "lat": 43.235,
+          "lon": 76.944,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 3,
+          "lat": 43.235,
+          "lon": 76.945,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 4,
+          "lat": 43.236,
+          "lon": 76.943,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 5,
+          "lat": 43.234,
+          "lon": 76.943,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 6,
+          "lat": 43.236,
+          "lon": 76.944,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 7,
+          "lat": 43.236,
+          "lon": 76.945,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 8,
+          "lat": 43.234,
+          "lon": 76.945,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 10,
+          "lat": 43.237,
+          "lon": 76.947,
+          "tags": {}
+        },
+        {
+          "type": "way",
+          "id": 10,
+          "nodes": [
+            1,
+            2,
+            3
+          ],
+          "tags": {
+            "highway": "residential",
+            "name": "Synthetic"
+          }
+        },
+        {
+          "type": "way",
+          "id": 20,
+          "nodes": [
+            4,
+            1,
+            5
+          ],
+          "tags": {
+            "highway": "residential",
+            "name": "Synthetic"
+          }
+        },
+        {
+          "type": "way",
+          "id": 30,
+          "nodes": [
+            2,
+            6
+          ],
+          "tags": {
+            "highway": "residential",
+            "name": "Synthetic"
+          }
+        },
+        {
+          "type": "way",
+          "id": 40,
+          "nodes": [
+            7,
+            3,
+            8
+          ],
+          "tags": {
+            "highway": "residential",
+            "name": "Synthetic"
+          }
+        },
+        {
+          "type": "relation",
+          "id": 10,
+          "tags": {
+            "type": "restriction",
+            "restriction": "no_u_turn"
+          },
+          "members": [
+            {
+              "type": "way",
+              "ref": 10,
+              "role": "from"
+            },
+            {
+              "type": "way",
+              "ref": 10,
+              "role": "to"
+            },
+            {
+              "type": "node",
+              "ref": 2,
+              "role": "via"
+            }
+          ]
+        }
+      ],
+      "accepted": true
+    },
+    {
+      "id": "duplicate_node_identity",
+      "elements": [
+        {
+          "type": "node",
+          "id": 1,
+          "lat": 43.235,
+          "lon": 76.943,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 2,
+          "lat": 43.235,
+          "lon": 76.944,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 3,
+          "lat": 43.235,
+          "lon": 76.945,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 4,
+          "lat": 43.236,
+          "lon": 76.943,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 5,
+          "lat": 43.234,
+          "lon": 76.943,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 6,
+          "lat": 43.236,
+          "lon": 76.944,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 7,
+          "lat": 43.236,
+          "lon": 76.945,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 8,
+          "lat": 43.234,
+          "lon": 76.945,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 10,
+          "lat": 43.237,
+          "lon": 76.947,
+          "tags": {}
+        },
+        {
+          "type": "way",
+          "id": 10,
+          "nodes": [
+            1,
+            2,
+            3
+          ],
+          "tags": {
+            "highway": "residential",
+            "name": "Synthetic"
+          }
+        },
+        {
+          "type": "way",
+          "id": 20,
+          "nodes": [
+            4,
+            1,
+            5
+          ],
+          "tags": {
+            "highway": "residential",
+            "name": "Synthetic"
+          }
+        },
+        {
+          "type": "way",
+          "id": 30,
+          "nodes": [
+            2,
+            6
+          ],
+          "tags": {
+            "highway": "residential",
+            "name": "Synthetic"
+          }
+        },
+        {
+          "type": "way",
+          "id": 40,
+          "nodes": [
+            7,
+            3,
+            8
+          ],
+          "tags": {
+            "highway": "residential",
+            "name": "Synthetic"
+          }
+        },
+        {
+          "type": "relation",
+          "id": 10,
+          "tags": {
+            "type": "restriction",
+            "restriction": "no_u_turn"
+          },
+          "members": [
+            {
+              "type": "way",
+              "ref": 10,
+              "role": "from"
+            },
+            {
+              "type": "way",
+              "ref": 10,
+              "role": "to"
+            },
+            {
+              "type": "node",
+              "ref": 2,
+              "role": "via"
+            }
+          ]
+        },
+        {
+          "type": "node",
+          "id": 1,
+          "lat": 43.235,
+          "lon": 76.943,
+          "tags": {}
+        }
+      ],
+      "accepted": false
+    },
+    {
+      "id": "duplicate_way_identity",
+      "elements": [
+        {
+          "type": "node",
+          "id": 1,
+          "lat": 43.235,
+          "lon": 76.943,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 2,
+          "lat": 43.235,
+          "lon": 76.944,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 3,
+          "lat": 43.235,
+          "lon": 76.945,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 4,
+          "lat": 43.236,
+          "lon": 76.943,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 5,
+          "lat": 43.234,
+          "lon": 76.943,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 6,
+          "lat": 43.236,
+          "lon": 76.944,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 7,
+          "lat": 43.236,
+          "lon": 76.945,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 8,
+          "lat": 43.234,
+          "lon": 76.945,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 10,
+          "lat": 43.237,
+          "lon": 76.947,
+          "tags": {}
+        },
+        {
+          "type": "way",
+          "id": 10,
+          "nodes": [
+            1,
+            2,
+            3
+          ],
+          "tags": {
+            "highway": "residential",
+            "name": "Synthetic"
+          }
+        },
+        {
+          "type": "way",
+          "id": 20,
+          "nodes": [
+            4,
+            1,
+            5
+          ],
+          "tags": {
+            "highway": "residential",
+            "name": "Synthetic"
+          }
+        },
+        {
+          "type": "way",
+          "id": 30,
+          "nodes": [
+            2,
+            6
+          ],
+          "tags": {
+            "highway": "residential",
+            "name": "Synthetic"
+          }
+        },
+        {
+          "type": "way",
+          "id": 40,
+          "nodes": [
+            7,
+            3,
+            8
+          ],
+          "tags": {
+            "highway": "residential",
+            "name": "Synthetic"
+          }
+        },
+        {
+          "type": "relation",
+          "id": 10,
+          "tags": {
+            "type": "restriction",
+            "restriction": "no_u_turn"
+          },
+          "members": [
+            {
+              "type": "way",
+              "ref": 10,
+              "role": "from"
+            },
+            {
+              "type": "way",
+              "ref": 10,
+              "role": "to"
+            },
+            {
+              "type": "node",
+              "ref": 2,
+              "role": "via"
+            }
+          ]
+        },
+        {
+          "type": "way",
+          "id": 10,
+          "nodes": [
+            1,
+            2,
+            3
+          ],
+          "tags": {
+            "highway": "residential",
+            "name": "Synthetic"
+          }
+        }
+      ],
+      "accepted": false
+    },
+    {
+      "id": "duplicate_relation_identity",
+      "elements": [
+        {
+          "type": "node",
+          "id": 1,
+          "lat": 43.235,
+          "lon": 76.943,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 2,
+          "lat": 43.235,
+          "lon": 76.944,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 3,
+          "lat": 43.235,
+          "lon": 76.945,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 4,
+          "lat": 43.236,
+          "lon": 76.943,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 5,
+          "lat": 43.234,
+          "lon": 76.943,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 6,
+          "lat": 43.236,
+          "lon": 76.944,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 7,
+          "lat": 43.236,
+          "lon": 76.945,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 8,
+          "lat": 43.234,
+          "lon": 76.945,
+          "tags": {}
+        },
+        {
+          "type": "node",
+          "id": 10,
+          "lat": 43.237,
+          "lon": 76.947,
+          "tags": {}
+        },
+        {
+          "type": "way",
+          "id": 10,
+          "nodes": [
+            1,
+            2,
+            3
+          ],
+          "tags": {
+            "highway": "residential",
+            "name": "Synthetic"
+          }
+        },
+        {
+          "type": "way",
+          "id": 20,
+          "nodes": [
+            4,
+            1,
+            5
+          ],
+          "tags": {
+            "highway": "residential",
+            "name": "Synthetic"
+          }
+        },
+        {
+          "type": "way",
+          "id": 30,
+          "nodes": [
+            2,
+            6
+          ],
+          "tags": {
+            "highway": "residential",
+            "name": "Synthetic"
+          }
+        },
+        {
+          "type": "way",
+          "id": 40,
+          "nodes": [
+            7,
+            3,
+            8
+          ],
+          "tags": {
+            "highway": "residential",
+            "name": "Synthetic"
+          }
+        },
+        {
+          "type": "relation",
+          "id": 10,
+          "tags": {
+            "type": "restriction",
+            "restriction": "no_u_turn"
+          },
+          "members": [
+            {
+              "type": "way",
+              "ref": 10,
+              "role": "from"
+            },
+            {
+              "type": "way",
+              "ref": 10,
+              "role": "to"
+            },
+            {
+              "type": "node",
+              "ref": 2,
+              "role": "via"
+            }
+          ]
+        },
+        {
+          "type": "relation",
+          "id": 10,
+          "tags": {
+            "type": "restriction",
+            "restriction": "no_u_turn"
+          },
+          "members": [
+            {
+              "type": "way",
+              "ref": 10,
+              "role": "from"
+            },
+            {
+              "type": "way",
+              "ref": 10,
+              "role": "to"
+            },
+            {
+              "type": "node",
+              "ref": 2,
+              "role": "via"
+            }
+          ]
+        }
+      ],
+      "accepted": false
+    }
+  ]
+}

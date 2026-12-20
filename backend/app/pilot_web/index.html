@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RouteOpt — Алматы</title>
+<style>
+body{font:16px system-ui;margin:0;background:#eef2ed;color:#18302a}
+main{max-width:960px;margin:auto;padding:20px}
+h1{margin:0 0 8px}p{margin:8px 0}
+form,.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+input,button{font:inherit;padding:8px;border:1px solid #80958a;border-radius:6px}
+button{background:#fff;color:inherit;cursor:pointer}
+svg{width:100%;max-height:67vh;display:block;background:#dce6dc;border-radius:8px;touch-action:manipulation}
+#roads path{stroke:#fff;stroke-width:3;fill:none}#line{stroke:#1c6456;stroke-width:5;fill:none}
+#markers circle{fill:#18302a;stroke:white;stroke-width:2}
+</style>
+<main>
+<h1>RouteOpt · Алматы</h1>
+<p>Участок Сатпаева — площадь Республики. Выберите старт и финиш на карте или через поиск.</p>
+<form id="search"><input id="query" aria-label="Улица или место" minlength="2" maxlength="100" required><button>Найти</button></form>
+<div id="results" class="actions"></div>
+<svg id="map" viewBox="0 0 720 560" role="img" aria-label="Карта пилотного участка"><g id="roads"></g><path id="line"></path><g id="markers"></g></svg>
+<div class="actions"><button id="route" disabled>Построить маршрут</button><button id="reset">Сбросить точки</button></div>
+<p id="status" role="status">Загружаем локальную карту…</p>
+<small id="attribution"></small>
+</main>
+<script>
+const el = id => document.getElementById(id);
+const points = [];
+let bounds, epoch = 0;
+const position = ([lon, lat]) => [
+  16 + 688 * (lon - bounds.west) / (bounds.east - bounds.west),
+  16 + 528 * (bounds.north - lat) / (bounds.north - bounds.south),
+];
+const path = coords => coords.map((point, index) => (index ? 'L' : 'M') + position(point).join(' ')).join(' ');
+const svg = tag => document.createElementNS('http://www.w3.org/2000/svg', tag);
+const status = text => el('status').textContent = text;
+async function api(url, options) {
+  const response = await fetch(url, options);
+  const data = await response.json();
+  if (!response.ok) throw Error(data.error?.code);
+  return data;
+}
+function draw() {
+  el('line').removeAttribute('d');
+  el('markers').replaceChildren(...points.map(point => {
+    const [x, y] = position([point.lon, point.lat]);
+    const circle = svg('circle');
+    circle.setAttribute('cx', x); circle.setAttribute('cy', y); circle.setAttribute('r', 7);
+    return circle;
+  }));
+  el('route').disabled = points.length !== 2;
+}
+function select(point) {
+  if (points.length === 2) points.length = 0;
+  epoch++;
+  points.push(point);
+  draw();
+  status(points.length === 1 ? 'Начало выбрано. Укажите финиш.' : 'Точки выбраны.');
+}
+el('map').onclick = event => {
+  if (!bounds) return;
+  const p = new DOMPoint(event.clientX, event.clientY).matrixTransform(el('map').getScreenCTM().inverse());
+  if (p.x < 16 || p.x > 704 || p.y < 16 || p.y > 544) return;
+  select({lon: bounds.west + (p.x - 16) / 688 * (bounds.east - bounds.west),
+          lat: bounds.north - (p.y - 16) / 528 * (bounds.north - bounds.south)});
+};
+el('reset').onclick = () => { epoch++; points.length = 0; draw(); status('Выберите начало маршрута.'); };
+el('search').onsubmit = async event => {
+  event.preventDefault();
+  const query = el('query').value;
+  try {
+    const data = await api('/api/v1/pilot/places?q=' + encodeURIComponent(query));
+    if (query !== el('query').value || !bounds) return;
+    el('results').replaceChildren(...data.results.map(item => {
+      const button = document.createElement('button');
+      button.textContent = item.name;
+      button.onclick = () => select(item.location);
+      return button;
+    }));
+    if (!data.results.length) status('На участке ничего не найдено.');
+  } catch { status('Локальный поиск недоступен.'); }
+};
+el('route').onclick = async () => {
+  const version = ++epoch;
+  try {
+    const route = await api('/api/v1/routes', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({origin: points[0], destination: points[1]}),
+    });
+    if (version !== epoch) return;
+    el('line').setAttribute('d', path(route.geometry.coordinates));
+    status(Math.round(route.distance_m) + ' м · ' + Math.ceil(route.duration_s / 60) + ' мин · расчёт RouteOpt');
+  } catch (error) {
+    if (version !== epoch) return;
+    status(({graph_unavailable: 'Для маршрута нужен принятый граф OSM.',
+             no_route: 'Допустимый маршрут не найден.',
+             point_not_on_network: 'Выберите точки ближе к дороге.'})[error.message] || 'Маршрутизатор недоступен.');
+  }
+};
+api('/api/v1/pilot/map').then(data => {
+  bounds = data.bounds;
+  for (const feature of data.features) {
+    const road = svg('path');
+    road.setAttribute('d', feature.geometry.coordinates.map(path).join(' '));
+    el('roads').append(road);
+  }
+  el('attribution').textContent = data.attribution + ' · ' + data.source_timestamp;
+  status('Выберите начало маршрута.');
+}).catch(() => status('Локальный снимок карты не настроен.'));
+</script>
+</html>

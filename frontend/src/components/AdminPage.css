@@ -1,0 +1,12 @@
+.admin-page { height: 100%; overflow: auto; padding: 24px max(16px, calc((100vw - 900px) / 2)); }
+.admin-page header, .admin-page form { display: flex; gap: 12px; align-items: end; flex-wrap: wrap; }
+.admin-page header { justify-content: space-between; align-items: center; }
+.admin-page section { padding: 16px; margin: 12px 0; background: var(--bg-surface-solid); border-radius: 10px; }
+.admin-page h1, .admin-page h2 { margin: 0 0 10px; }
+.admin-page dl { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; }
+.admin-page dd { margin: 0; text-align: right; }
+.admin-page label { display: grid; gap: 4px; }
+.admin-page input, .admin-page button { padding: 6px; }
+.admin-table { overflow-x: auto; }
+.admin-page table { border-collapse: collapse; width: 100%; margin-top: 12px; text-align: left; }
+.admin-page td, .admin-page th { padding: 6px; border-bottom: 1px solid var(--border-input); }

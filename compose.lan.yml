@@ -1,0 +1,4 @@
+services:
+  gateway:
+    ports:
+      - "${ROUTEOPT_LAN_IP:?Set ROUTEOPT_LAN_IP to the Mac Wi-Fi address}:${ROUTEOPT_PORT:-8080}:80"

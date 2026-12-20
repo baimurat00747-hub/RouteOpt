@@ -1,0 +1,40 @@
+{
+  "graph": {
+    "schema_version": 1,
+    "version": "synthetic-left-turn-v1",
+    "source": "fixture",
+    "source_timestamp": "2026-12-03T00:00:00Z",
+    "validation_status": "candidate",
+    "attribution": "Synthetic scenario adapted from an earlier RouteOpt snapshot (bc24d07)",
+    "nodes": [
+      {"id": "start", "lat": 43.23530203890883, "lon": 76.94507406746867},
+      {"id": "junction", "lat": 43.238, "lon": 76.945},
+      {"id": "destination", "lat": 43.238, "lon": 76.94129662656594},
+      {"id": "loop_entry", "lat": 43.239348980545586, "lon": 76.94507406746867},
+      {"id": "loop_exit", "lat": 43.239348980545586, "lon": 76.94492593253132},
+      {"id": "return_approach", "lat": 43.23817986407274, "lon": 76.94492593253132}
+    ],
+    "edges": [
+      {"id": "approach", "source": "start", "target": "junction", "duration_s": 20, "source_way_id": "demo:avenue"},
+      {"id": "westbound", "source": "junction", "target": "destination", "duration_s": 20, "source_way_id": "demo:side_street"},
+      {"id": "straight", "source": "junction", "target": "loop_entry", "duration_s": 10, "source_way_id": "demo:avenue"},
+      {"id": "loop", "source": "loop_entry", "target": "loop_exit", "duration_s": 5, "source_way_id": "demo:median_opening"},
+      {"id": "return", "source": "loop_exit", "target": "return_approach", "duration_s": 5, "source_way_id": "demo:avenue"},
+      {"id": "rejoin", "source": "return_approach", "target": "junction", "duration_s": 5, "source_way_id": "demo:avenue"}
+    ],
+    "turns": [{"incoming": "rejoin", "outgoing": "straight", "kind": "no"}]
+  },
+  "origin_node": "start",
+  "destination_node": "destination",
+  "affected_turn": {"incoming": "approach", "outgoing": "westbound"},
+  "paths": {
+    "direct": ["approach", "westbound"],
+    "detour": ["approach", "straight", "loop", "return", "rejoin", "westbound"]
+  },
+  "route_plan_cases": [
+    {"id": "no_queue", "delay_s": 0, "closed": false, "expected_path": "direct", "expected_duration_s": 40},
+    {"id": "short_queue", "delay_s": 5, "closed": false, "expected_path": "direct", "expected_duration_s": 45},
+    {"id": "long_queue", "delay_s": 35, "closed": false, "expected_path": "detour", "expected_duration_s": 65},
+    {"id": "left_turn_closed", "delay_s": 0, "closed": true, "expected_path": "detour", "expected_duration_s": 65}
+  ]
+}

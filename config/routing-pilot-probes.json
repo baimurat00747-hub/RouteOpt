@@ -1,0 +1,11 @@
+{
+  "pilot_id": "almaty-satpaev-v1",
+  "description": "Public road-coordinate probes selected from the 2026-10-14 OSM extract. Outcomes measure candidate connectivity; they are not field-verified legal journeys or required successes.",
+  "probes": [
+    {"id": "satpaev-west-east", "origin": {"lat": 43.2381943, "lon": 76.9449783}, "destination": {"lat": 43.2386444, "lon": 76.9484757}},
+    {"id": "abay-west-east", "origin": {"lat": 43.2416707, "lon": 76.9376272}, "destination": {"lat": 43.2424233, "lon": 76.9465473}},
+    {"id": "nauryzbay-south-north", "origin": {"lat": 43.2369502, "lon": 76.9385354}, "destination": {"lat": 43.2402317, "lon": 76.9380471}},
+    {"id": "baiseitova-south-north", "origin": {"lat": 43.2394474, "lon": 76.9455558}, "destination": {"lat": 43.2420785, "lon": 76.9449447}},
+    {"id": "satpaev-to-abay", "origin": {"lat": 43.2381943, "lon": 76.9449783}, "destination": {"lat": 43.2421729, "lon": 76.9449367}}
+  ]
+}

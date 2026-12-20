@@ -1,0 +1,41 @@
+name: "Решение или исследовательский вопрос"
+description: "Проработать неопределённость или пересмотреть прежнее решение."
+title: "[Решение] Вопрос"
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: "Владелец вопроса"
+      options:
+        - "A — Продукт и интерфейс"
+        - "B — Данные и источники"
+        - "C — Логика и API"
+        - "D — ML и эксперимент"
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: "Что нужно решить и почему"
+      description: "Сошлитесь на прежний ADR/задачу, если решение пересматривается."
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "Факты, источники и неизвестность"
+      description: "Отделите проверенное от предположений. Отсутствие данных — допустимый результат исследования."
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: "Варианты и затронутые границы"
+      description: "Плюсы, ограничения, изменяемые K-контракты и потребители."
+  - type: textarea
+    id: next_check
+    attributes:
+      label: "Следующая небольшая проверка"
+      description: "Какое evidence позволит сделать выбор; что означает готовность. Принятое решение отражаем в README.md, раздел «Архитектура»."
+    validations:
+      required: true

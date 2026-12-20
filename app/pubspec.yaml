@@ -1,0 +1,80 @@
+name: traffic_router
+description: "Almaty route planning frontend with an offline demo flow."
+
+
+publish_to: 'none'
+
+
+
+
+
+
+
+
+
+
+
+
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.1
+
+
+
+
+
+
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+
+
+  cupertino_icons: ^1.0.8
+  webview_flutter: ^4.14.1
+  url_launcher: ^6.3.2
+  geolocator: ^14.1.1
+  http: ^1.6.0
+  path_provider: ^2.1.6
+  crypto: ^3.0.7
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+
+
+
+
+
+  flutter_lints: ^6.0.0
+  integration_test:
+    sdk: flutter
+
+
+
+
+
+flutter:
+
+
+
+
+  uses-material-design: true
+  assets:
+    - assets/maps/almaty_demo.json
+    - assets/mapgl/
+    - assets/offline/
+  fonts:
+    - family: RouteBody
+      fonts:
+        - asset: assets/fonts/Roboto-Regular.ttf
+        - asset: assets/fonts/Roboto-Bold.ttf
+          weight: 700
+    - family: RouteDisplay
+      fonts:
+        - asset: assets/fonts/RobotoCondensed-Bold.ttf
+          weight: 700

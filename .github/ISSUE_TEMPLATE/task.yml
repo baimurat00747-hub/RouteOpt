@@ -1,0 +1,43 @@
+name: "Задача одной части"
+description: "Небольшая работа с владельцем, границами и проверяемым результатом."
+title: "[Часть-ID] Краткий результат"
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: "Часть-владелец"
+      description: "Выберите одну. Интеграционная работа имеет одного редактора и перечисленные затронутые части."
+      options:
+        - "A — Продукт и интерфейс"
+        - "B — Данные и источники"
+        - "C — Логика и API"
+        - "D — ML и эксперимент"
+        - "Интеграционная задача между частями"
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: "Проблема и конкретный результат"
+      description: "Что сейчас не подходит и что должно получиться. Укажите старый task ID, если он есть."
+    validations:
+      required: true
+  - type: textarea
+    id: boundary
+    attributes:
+      label: "Границы изменений"
+      description: "Редактируемые пути, единственный редактор, K-контракты и потребители. Если границы не меняются, укажите это."
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: "Как проверить результат"
+      description: "Наблюдаемый критерий, фикстуры/проверки и ограничения. Synthetic данные помечайте явно."
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: "Зависимости и открытые вопросы"
+      description: "Что можно сделать независимо; чего не хватает и чем заменить зависимость в разработке."

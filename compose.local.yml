@@ -1,0 +1,41 @@
+services:
+  gateway:
+    build:
+      context: .
+      dockerfile: deploy/nginx/Dockerfile
+    ports:
+      - "${ROUTEOPT_BIND:-127.0.0.1}:${ROUTEOPT_PORT:-8080}:80"
+
+  backend:
+    build: ./backend
+    volumes:
+      - ./fixtures:/fixtures:ro
+      - ./config:/config:ro
+      - ./app/assets/offline:/app/assets/offline:ro
+
+  db:
+    build: ./deploy/db
+    ports:
+      - "127.0.0.1:${ROUTEOPT_DB_PORT:-5433}:5432"
+    networks: [backend, db-local]
+
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    environment:
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3:4b}
+    volumes:
+      - ollama_models:/root/.ollama
+    healthcheck:
+      test: [CMD, ollama, list]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks: [backend, ollama-downloads]
+
+networks:
+  db-local:
+  ollama-downloads:
+
+volumes:
+  ollama_models:

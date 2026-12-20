@@ -1,0 +1,29 @@
+name: "Ошибка в коде или документации"
+description: "Воспроизводимая проблема с указанием ветки и фактического результата."
+title: "[Ошибка] Краткое описание"
+body:
+  - type: input
+    id: revision
+    attributes:
+      label: "Ветка / commit и среда"
+      description: "Важно отличать опубликованный main от локальной работы; для UI укажите платформу."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Как воспроизвести"
+      description: "Шаги или ссылка на документ и спорный фрагмент."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "Ожидание и фактический результат"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: "Проверки и безопасные диагностические данные"
+      description: "Укажите passed/failed/not run. Не прикладывайте ключи, .env, приватные GPS-следы или личные данные."

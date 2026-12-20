@@ -1,0 +1,19 @@
+services:
+  gateway:
+    image: ${ROUTEOPT_GATEWAY_IMAGE:?Set ROUTEOPT_GATEWAY_IMAGE to the release image}
+    ports:
+      - "443:443"
+    volumes:
+      - ./deploy/nginx/server.conf:/etc/nginx/conf.d/default.conf:ro
+      - type: bind
+        source: ${ROUTEOPT_TLS_DIR:?Set ROUTEOPT_TLS_DIR to the certificate directory}
+        target: /etc/nginx/tls
+        read_only: true
+        bind:
+          create_host_path: false
+
+  backend:
+    image: ${ROUTEOPT_BACKEND_IMAGE:?Set ROUTEOPT_BACKEND_IMAGE to the release image}
+
+  db:
+    image: ${ROUTEOPT_DB_IMAGE:?Set ROUTEOPT_DB_IMAGE to the release image}
